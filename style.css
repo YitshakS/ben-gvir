@@ -12,3 +12,66 @@ li::before { content:""; position:absolute; right:0; top:.55em; width:12px; heig
 .lead { font-size:36px; font-weight:900; color:#8fc4f2; line-height:1.25; margin-bottom:30px; }
 .foot { position:absolute; left:40px; right:40px; bottom:54px; text-align:center; font-size:30px; font-weight:900; color:#ffd84a; text-shadow:0 2px 12px rgba(0,16,40,.8); }
 .band { position:absolute; left:0; right:0; bottom:0; height:300px; background:url(assets/filming.jpg) center 45% / cover no-repeat; opacity:.28; -webkit-mask-image:linear-gradient(to top,#000 40%,transparent); mask-image:linear-gradient(to top,#000 40%,transparent); }
+
+/* phone or tablet held upright: the slide flows as a scrolling page instead of being scaled (fit.js sets .portrait) */
+.portrait, .portrait body { background:#012045; }
+.portrait .slide { width:100%; height:auto; min-height:100vh; min-height:100dvh; margin:0; overflow:hidden; display:flex; flex-direction:column; gap:18px; padding:28px 20px 96px; }
+.portrait .slide > :not(.band) { position:relative !important; inset:auto !important; width:auto !important; height:auto !important; transform:none !important; margin:0; white-space:normal !important; }
+.portrait h1, .portrait .slide .top { font-size:32px; line-height:1.2; text-align:right; }
+.portrait .slide .top { font-size:22px; }
+.portrait .sub { font-size:21px; margin-top:-10px; }
+.portrait .lead { font-size:24px; margin-bottom:18px; }
+.portrait .lead span { font-size:19px !important; }
+.portrait ul { font-size:20px; }
+.portrait li { margin-bottom:12px; padding-right:24px; }
+.portrait li::before { width:10px; height:10px; }
+.portrait .slide > .shot, .portrait figure img { width:100% !important; }
+.portrait .slide > .foot { font-size:19px !important; }
+.portrait .slide > .mid { font-size:20px; }
+.portrait figcaption { font-size:24px; margin-top:6px; }
+.portrait figure img { height:auto; }
+.portrait .rows .row { gap:14px; margin-bottom:16px; }
+.portrait .row svg { width:44px; height:44px; padding:8px; }
+.portrait .row b { font-size:22px; }
+.portrait .row span { font-size:17px; }
+/* opening slide */
+.portrait .slide > .photo { width:auto !important; height:52vh !important; margin:-28px -20px 0; background-position:center 25%; }
+.portrait .slide > .shade { display:none; }
+.portrait .box { text-align:right; }
+.portrait .kicker { font-size:24px; margin-bottom:10px; }
+.portrait .l1 { font-size:42px; }
+.portrait .l2 { font-size:56px; }
+.portrait .l3 { font-size:23px; margin-top:16px; }
+.portrait .l4 { font-size:19px; margin-top:24px; }
+/* arrows move to the bottom corners so they do not cover the text */
+.portrait .dn-edge { top:auto; bottom:12px; margin:0; width:44px; height:44px; }
+.portrait .dn-prev { right:10px; }
+.portrait .dn-next { left:10px; }
+.portrait .dn-bar { bottom:18px; white-space:nowrap; }
+
+/* upright tablet: same flowing layout, larger type and images kept to a centred column */
+@media (min-width:600px) {
+  .portrait .slide { gap:28px; padding:48px 56px 120px; }
+  .portrait h1 { font-size:48px; }
+  .portrait .slide .top { font-size:32px; }
+  .portrait .sub { font-size:30px; }
+  .portrait .lead { font-size:34px; }
+  .portrait .lead span { font-size:27px !important; }
+  .portrait ul { font-size:29px; }
+  .portrait li { margin-bottom:18px; }
+  .portrait .slide > .shot { max-width:580px; align-self:center; }
+  .portrait .slide > figure { max-width:600px; width:100% !important; align-self:center; }
+  .portrait .slide > .foot { font-size:27px !important; }
+  .portrait .slide > .mid { font-size:29px; }
+  .portrait figcaption { font-size:32px; }
+  .portrait .rows .row { gap:20px; margin-bottom:24px; }
+  .portrait .row svg { width:58px; height:58px; padding:11px; }
+  .portrait .row b { font-size:32px; }
+  .portrait .row span { font-size:24px; }
+  .portrait .slide > .photo { height:55vh !important; margin:-48px -56px 0; }
+  .portrait .kicker { font-size:36px; }
+  .portrait .l1 { font-size:74px; }
+  .portrait .l2 { font-size:98px; }
+  .portrait .l3 { font-size:34px; }
+  .portrait .l4 { font-size:28px; }
+}

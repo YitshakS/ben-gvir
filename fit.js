@@ -1,5 +1,13 @@
-/* scales the 1280x720 slide to the window */
+/* scales the 1280x720 slide to the window; an upright phone or tablet gets a flowing layout instead */
 function fit() {
+  var root = document.documentElement;
+  var portrait = window.innerWidth <= 1100 && window.innerHeight > window.innerWidth;
+  root.classList.toggle('portrait', portrait);
+  if (portrait) {  // style.css lays the slide out; drop the scaling
+    document.querySelector('.slide').removeAttribute('style');
+    document.body.style.overflow = '';
+    return;
+  }
   var s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
   var el = document.querySelector('.slide');
   el.style.transformOrigin = 'top left';
